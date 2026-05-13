@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cieślak Robert – Zakład Tapicerski Luboń</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #EDE5D8;
+    --warm-white: #F0E8DA;
+    --page-bg: #EDE5D8;
+    --leather: #8B4513;
+    --leather-dark: #5C2D0A;
+    --leather-light: #C4773A;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --brown-dark: #3D2010;
+    --mid: #4A3F35;
+    --light-mid: #7A6A5A;
+    --border: rgba(139,69,19,0.15);
+    --shadow: 0 20px 60px rgba(61,32,16,0.14);
+    --card-bg: #F0E8DA;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--page-bg); color: var(--brown-dark); overflow-x: hidden; }
+
+  /* FLOATING CTA */
+  .float-cta {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    background: var(--leather); color: #fff; text-decoration: none;
+    padding: 16px 26px; border-radius: 60px;
+    font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0.03em;
+    box-shadow: 0 8px 32px rgba(139,69,19,0.4);
+    display: flex; align-items: center; gap: 10px;
+    animation: floatPulse 3s ease-in-out infinite;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .float-cta:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 40px rgba(139,69,19,0.5); }
+  @keyframes floatPulse {
+    0%,100% { box-shadow: 0 8px 32px rgba(139,69,19,0.4); }
+    50% { box-shadow: 0 8px 44px rgba(139,69,19,0.6); }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(237,229,216,0.94); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 68px;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 18px; color: var(--leather-dark); }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--mid); font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--leather); }
+  .nav-tel {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--leather); color: #fff; text-decoration: none;
+    padding: 10px 20px; border-radius: 40px; font-size: 14px; font-weight: 500; letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-tel:hover { background: var(--leather-dark); transform: scale(1.03); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 68px; position: relative; overflow: hidden; background: var(--page-bg);
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(139,69,19,0.07) 0%, transparent 60%),
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(139,69,19,0.025) 40px, rgba(139,69,19,0.025) 41px);
+  }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 80px 60px 80px 80px; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.14); border: 1px solid rgba(201,168,76,0.38);
+    color: var(--leather); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 7px 16px; border-radius: 40px; margin-bottom: 28px; width: fit-content;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-badge::before { content: '★'; color: var(--gold); font-size: 11px; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(42px, 5vw, 72px); line-height: 1.1; color: var(--brown-dark); margin-bottom: 12px; animation: fadeUp 0.7s ease 0.1s both; }
+  .hero-title em { font-style: italic; color: var(--leather); }
+  .hero-subtitle { font-family: 'Playfair Display', serif; font-size: clamp(18px, 2.2vw, 28px); color: var(--light-mid); font-weight: 400; margin-bottom: 28px; animation: fadeUp 0.7s ease 0.2s both; }
+  .hero-desc { font-size: 16px; color: var(--mid); line-height: 1.75; max-width: 420px; margin-bottom: 44px; animation: fadeUp 0.7s ease 0.3s both; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.7s ease 0.4s both; }
+  .btn-primary {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--leather); color: #fff; text-decoration: none;
+    padding: 16px 32px; border-radius: 50px; font-size: 16px; font-weight: 500; letter-spacing: 0.03em;
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+    box-shadow: 0 6px 24px rgba(139,69,19,0.3);
+  }
+  .btn-primary:hover { background: var(--leather-dark); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(139,69,19,0.45); }
+  .btn-secondary {
+    display: flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--leather); text-decoration: none;
+    padding: 15px 28px; border-radius: 50px; font-size: 15px; font-weight: 500;
+    border: 1.5px solid var(--leather); transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--leather); color: #fff; }
+  .hero-stats { display: flex; gap: 40px; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--border); animation: fadeUp 0.7s ease 0.5s both; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--leather); line-height: 1; }
+  .stat-label { font-size: 13px; color: var(--light-mid); margin-top: 4px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .hero-right { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .hero-visual {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--leather-dark) 0%, var(--leather) 40%, var(--leather-light) 100%);
+    display: flex; align-items: center; justify-content: center; position: relative;
+  }
+  .hero-visual::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 48px, rgba(255,255,255,0.04) 48px, rgba(255,255,255,0.04) 50px),
+      repeating-linear-gradient(90deg, transparent, transparent 48px, rgba(255,255,255,0.04) 48px, rgba(255,255,255,0.04) 50px);
+  }
+  .hero-visual-inner { text-align: center; color: rgba(255,255,255,0.9); position: relative; z-index: 1; padding: 40px; }
+  .hero-craft-svg { width: 110px; height: 110px; margin: 0 auto 28px; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.3)); animation: gentleFloat 4s ease-in-out infinite; }
+  @keyframes gentleFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .hero-visual-text { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; line-height: 1.3; margin-bottom: 12px; }
+  .hero-visual-sub { font-size: 15px; opacity: 0.8; letter-spacing: 0.08em; text-transform: uppercase; }
+  .rating-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50px; padding: 10px 20px; margin-top: 28px; font-size: 15px; font-weight: 500;
+  }
+  .stars { color: var(--gold-light); letter-spacing: 2px; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* TRUST BAR — scrolling */
+  .trust-bar {
+    background: var(--leather-dark);
+    height: 52px; overflow: hidden;
+    display: flex; align-items: center; position: relative;
+  }
+  .trust-bar::before, .trust-bar::after {
+    content: ''; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2; pointer-events: none;
+  }
+  .trust-bar::before { left: 0; background: linear-gradient(to right, var(--leather-dark), transparent); }
+  .trust-bar::after  { right: 0; background: linear-gradient(to left, var(--leather-dark), transparent); }
+  .trust-track {
+    display: flex; align-items: center; white-space: nowrap;
+    animation: marquee 26s linear infinite;
+    will-change: transform;
+  }
+  .trust-track:hover { animation-play-state: paused; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .trust-item {
+    display: inline-flex; align-items: center; gap: 12px;
+    color: rgba(255,255,255,0.88); font-size: 13px; letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 0 48px; border-right: 1px solid rgba(255,255,255,0.14); height: 52px;
+  }
+  .trust-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+  /* SECTIONS */
+  section { padding: 100px 80px; }
+  .section-tag { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .section-tag::before { content: ''; display: inline-block; width: 24px; height: 1.5px; background: var(--gold); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(30px, 3.5vw, 48px); line-height: 1.2; color: var(--brown-dark); margin-bottom: 20px; }
+  .section-desc { font-size: 16px; color: var(--light-mid); line-height: 1.75; max-width: 520px; }
+
+  /* SERVICES */
+  .services { background: var(--cream); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 60px; }
+  .service-card {
+    background: var(--card-bg); border-radius: 20px; padding: 40px 36px;
+    border: 1px solid var(--border); transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--leather), var(--gold));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: rgba(139,69,19,0.25); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon-wrap { color: var(--leather); margin-bottom: 20px; }
+  .service-name { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--brown-dark); margin-bottom: 12px; }
+  .service-text { font-size: 14px; color: var(--light-mid); line-height: 1.7; }
+
+  /* REVIEWS */
+  .reviews { background: var(--warm-white); }
+  .reviews-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; flex-wrap: wrap; gap: 24px; }
+  .rating-big { text-align: center; background: var(--brown-dark); color: #fff; border-radius: 24px; padding: 32px 40px; min-width: 200px; }
+  .rating-number { font-family: 'Playfair Display', serif; font-size: 64px; font-weight: 700; color: var(--gold); line-height: 1; }
+  .rating-stars { font-size: 22px; letter-spacing: 4px; color: var(--gold-light); margin: 8px 0; }
+  .rating-count { font-size: 13px; opacity: 0.65; letter-spacing: 0.06em; text-transform: uppercase; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .review-card { background: var(--card-bg); border-radius: 18px; padding: 32px 28px; border: 1px solid var(--border); transition: transform 0.25s, box-shadow 0.25s; }
+  .review-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .review-card.featured { background: var(--brown-dark); color: #fff; }
+  .review-quote { font-size: 48px; color: var(--gold); font-family: 'Playfair Display', serif; line-height: 0.7; margin-bottom: 16px; opacity: 0.6; }
+  .review-card.featured .review-quote { opacity: 0.4; }
+  .review-text { font-size: 15px; line-height: 1.7; color: var(--mid); margin-bottom: 24px; font-style: italic; }
+  .review-card.featured .review-text { color: rgba(255,255,255,0.85); }
+  .reviewer-name { font-weight: 500; font-size: 14px; color: var(--brown-dark); margin-bottom: 2px; }
+  .review-card.featured .reviewer-name { color: #fff; }
+  .reviewer-meta { font-size: 12px; color: var(--light-mid); }
+  .review-card.featured .reviewer-meta { color: rgba(255,255,255,0.5); }
+  .review-stars { font-size: 14px; color: var(--gold); letter-spacing: 2px; margin-bottom: 16px; }
+
+  /* WHY */
+  .why { background: var(--leather); }
+  .why .section-tag { color: var(--gold-light); }
+  .why .section-tag::before { background: var(--gold-light); }
+  .why .section-title { color: #fff; }
+  .why .section-desc { color: rgba(255,255,255,0.7); max-width: 100%; }
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 60px; }
+  .why-card { text-align: center; padding: 40px 24px; border-radius: 20px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); transition: background 0.25s, transform 0.25s; }
+  .why-card:hover { background: rgba(255,255,255,0.13); transform: translateY(-4px); }
+  .why-icon-wrap { color: var(--gold-light); margin: 0 auto 20px; display: flex; justify-content: center; }
+  .why-title { font-family: 'Playfair Display', serif; font-size: 20px; color: #fff; margin-bottom: 10px; }
+  .why-text { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.7; }
+
+  /* CONTACT */
+  .contact { background: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 60px; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 24px; }
+  .contact-item { display: flex; align-items: flex-start; gap: 18px; padding: 24px; background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border); transition: border-color 0.2s, box-shadow 0.2s; }
+  .contact-item:hover { border-color: rgba(139,69,19,0.3); box-shadow: 0 8px 24px rgba(139,69,19,0.08); }
+  .contact-icon-wrap { color: var(--leather); flex-shrink: 0; }
+  .contact-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--light-mid); margin-bottom: 4px; }
+  .contact-value { font-size: 18px; font-weight: 500; color: var(--brown-dark); }
+  .contact-value a { color: var(--leather); text-decoration: none; transition: color 0.2s; }
+  .contact-value a:hover { color: var(--leather-dark); }
+  .contact-tel-big { background: var(--brown-dark); border-radius: 20px; padding: 36px 32px; text-align: center; color: #fff; }
+  .contact-tel-label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; margin-bottom: 12px; }
+  .contact-tel-number { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 700; color: var(--gold); display: block; text-decoration: none; transition: color 0.2s; margin-bottom: 20px; }
+  .contact-tel-number:hover { color: var(--gold-light); }
+  .contact-tel-sub { font-size: 14px; opacity: 0.6; line-height: 1.6; }
+  .cta-block { background: linear-gradient(135deg, var(--leather-dark), var(--leather)); border-radius: 20px; padding: 48px 40px; color: #fff; position: relative; overflow: hidden; }
+  .cta-block::before { content: ''; position: absolute; top: -30px; right: -30px; width: 180px; height: 180px; background: rgba(255,255,255,0.05); border-radius: 50%; }
+  .cta-block::after { content: ''; position: absolute; bottom: -50px; left: 40px; width: 240px; height: 240px; background: rgba(255,255,255,0.03); border-radius: 50%; }
+  .cta-block h3 { font-family: 'Playfair Display', serif; font-size: 32px; margin-bottom: 16px; position: relative; z-index: 1; }
+  .cta-block p { font-size: 15px; opacity: 0.8; line-height: 1.7; margin-bottom: 32px; position: relative; z-index: 1; }
+  .cta-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: var(--brown-dark); text-decoration: none; padding: 16px 32px; border-radius: 50px; font-weight: 500; font-size: 16px; transition: all 0.2s; position: relative; z-index: 1; }
+  .cta-btn:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.2); }
+
+  /* FOOTER */
+  footer { background: var(--brown-dark); color: rgba(255,255,255,0.6); padding: 48px 80px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 20px; color: #fff; font-weight: 700; }
+  .footer-logo span { color: var(--gold); }
+  footer p { font-size: 13px; }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; } .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; } .hero-right { min-height: 320px; } .hero-left { padding: 60px 28px; } .hero-stats { gap: 24px; }
+    section { padding: 70px 28px; } .services-grid, .why-grid { grid-template-columns: 1fr 1fr; } .contact-grid { grid-template-columns: 1fr; gap: 36px; } footer { padding: 36px 28px; }
+  }
+  @media (max-width: 560px) { .services-grid, .why-grid { grid-template-columns: 1fr; } .reviews-header { flex-direction: column; } }
+</style>
+</head>
+<body>
+
+<!-- Floating CTA -->
+<a href="tel:618105107" class="float-cta">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.4 1.17 2 2 0 012.38 0h3.15A2 2 0 017.5 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L6.48 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+  618 105 107
+</a>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">Cieślak<span>.</span> Tapicerstwo</div>
+  <ul class="nav-links">
+    <li><a href="#uslugi">Usługi</a></li>
+    <li><a href="#opinie">Opinie</a></li>
+    <li><a href="#dlaczego-my">O nas</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="tel:618105107" class="nav-tel">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.4 1.17 2 2 0 012.38 0h3.15A2 2 0 017.5 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L6.48 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+    618 105 107
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-left">
+    <div class="hero-badge">Tapicer z Lubonia · Ocena 4,8/5</div>
+    <h1 class="hero-title">Rzemiosło,<br>któremu <em>ufasz</em></h1>
+    <p class="hero-subtitle">Zakład Tapicerski Cieślak Robert</p>
+    <p class="hero-desc">Profesjonalna renowacja i tapicerowanie mebli domowych oraz foteli samochodowych. Szybkie terminy, dokładne wykonanie, uczciwe ceny — w Luboniu od lat.</p>
+    <div class="hero-actions">
+      <a href="tel:618105107" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.4 1.17 2 2 0 012.38 0h3.15A2 2 0 017.5 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L6.48 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Zadzwoń teraz
+      </a>
+      <a href="#opinie" class="btn-secondary">★ Przeczytaj opinie</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">4,8</div><div class="stat-label">Ocena Google</div></div>
+      <div><div class="stat-num">12+</div><div class="stat-label">Opinii</div></div>
+      <div><div class="stat-num">10+</div><div class="stat-label">Lat doświadczenia</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-visual-inner">
+        <svg class="hero-craft-svg" viewBox="0 0 110 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- sofa body -->
+          <rect x="12" y="44" width="86" height="28" rx="9" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.4)" stroke-width="1.8"/>
+          <!-- left armrest -->
+          <rect x="5" y="42" width="13" height="32" rx="6" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.35)" stroke-width="1.8"/>
+          <!-- right armrest -->
+          <rect x="92" y="42" width="13" height="32" rx="6" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.35)" stroke-width="1.8"/>
+          <!-- back left cushion -->
+          <rect x="14" y="26" width="36" height="22" rx="7" fill="rgba(255,255,255,0.20)" stroke="rgba(255,255,255,0.45)" stroke-width="1.8"/>
+          <!-- back right cushion -->
+          <rect x="60" y="26" width="36" height="22" rx="7" fill="rgba(255,255,255,0.20)" stroke="rgba(255,255,255,0.45)" stroke-width="1.8"/>
+          <!-- legs -->
+          <rect x="22" y="70" width="7" height="14" rx="3" fill="rgba(255,255,255,0.22)"/>
+          <rect x="81" y="70" width="7" height="14" rx="3" fill="rgba(255,255,255,0.22)"/>
+          <!-- seat seam -->
+          <line x1="55" y1="44" x2="55" y2="72" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+          <line x1="12" y1="56" x2="98" y2="56" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+        </svg>
+        <div class="hero-visual-text">Twoje meble<br>w najlepszych rękach</div>
+        <div class="hero-visual-sub">Luboń, Polna 13</div>
+        <div class="rating-pill">
+          <span class="stars">★★★★★</span>
+          <strong>4,8</strong> &nbsp;·&nbsp; 12 opinii Google
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR scrolling -->
+<div class="trust-bar">
+  <div class="trust-track">
+    <div class="trust-item"><span class="trust-dot"></span> Szybka realizacja</div>
+    <div class="trust-item"><span class="trust-dot"></span> Precyzja w każdym szczególe</div>
+    <div class="trust-item"><span class="trust-dot"></span> Atrakcyjne ceny</div>
+    <div class="trust-item"><span class="trust-dot"></span> Luboń – łatwy dojazd</div>
+    <div class="trust-item"><span class="trust-dot"></span> Bezpośredni kontakt z Robertem</div>
+    <div class="trust-item"><span class="trust-dot"></span> Szybka realizacja</div>
+    <div class="trust-item"><span class="trust-dot"></span> Precyzja w każdym szczególe</div>
+    <div class="trust-item"><span class="trust-dot"></span> Atrakcyjne ceny</div>
+    <div class="trust-item"><span class="trust-dot"></span> Luboń – łatwy dojazd</div>
+    <div class="trust-item"><span class="trust-dot"></span> Bezpośredni kontakt z Robertem</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="uslugi">
+  <div class="section-tag">Co robimy</div>
+  <h2 class="section-title">Usługi tapicerskie<br>na najwyższym poziomie</h2>
+  <p class="section-desc">Renowacja mebli domowych, tapicerka samochodowa i projekty na zamówienie — każde zlecenie z pełnym zaangażowaniem i dbałością o detal.</p>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon-wrap">
+        <svg width="52" height="44" viewBox="0 0 52 44" fill="none">
+          <rect x="5" y="20" width="42" height="16" rx="5" stroke="currentColor" stroke-width="1.8"/>
+          <rect x="9" y="12" width="13" height="12" rx="4" stroke="currentColor" stroke-width="1.8"/>
+          <rect x="30" y="12" width="13" height="12" rx="4" stroke="currentColor" stroke-width="1.8"/>
+          <rect x="3" y="20" width="6" height="18" rx="3" stroke="currentColor" stroke-width="1.8"/>
+          <rect x="43" y="20" width="6" height="18" rx="3" stroke="currentColor" stroke-width="1.8"/>
+          <rect x="11" y="36" width="5" height="7" rx="2" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="36" y="36" width="5" height="7" rx="2" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="service-name">Tapicerowanie kanap i sof</div>
+      <p class="service-text">Kompleksowa renowacja kanap, narożników i sof. Dobór tkanin, skóry lub ekoskóry — fachowe doradztwo wliczone w usługę.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon-wrap">
+        <svg width="52" height="44" viewBox="0 0 52 44" fill="none">
+          <path d="M14 30 Q14 14 24 14 L36 14 Q44 14 44 26 L44 30 Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <rect x="8" y="30" width="36" height="10" rx="4" stroke="currentColor" stroke-width="1.8"/>
+          <line x1="26" y1="14" x2="26" y2="30" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 3"/>
+          <rect x="12" y="40" width="5" height="6" rx="2" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="35" y="40" width="5" height="6" rx="2" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="service-name">Tapicerka samochodowa</div>
+      <p class="service-text">Obicia siedzeń, dekoracje drzwi, sufity. Przywrócimy wnętrzu auta fabryczny wygląd lub nadamy mu zupełnie nowy charakter.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon-wrap">
+        <svg width="52" height="44" viewBox="0 0 52 44" fill="none">
+          <path d="M16 24 Q16 10 26 10 Q36 10 36 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="10" y="24" width="8" height="12" rx="4" stroke="currentColor" stroke-width="1.8"/>
+          <rect x="34" y="24" width="8" height="12" rx="4" stroke="currentColor" stroke-width="1.8"/>
+          <rect x="16" y="30" width="20" height="10" rx="4" stroke="currentColor" stroke-width="1.8"/>
+          <rect x="18" y="40" width="5" height="6" rx="2" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="30" y="40" width="5" height="6" rx="2" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="service-name">Renowacja foteli i krzeseł</div>
+      <p class="service-text">Przywrócimy dawny blask Twoim ulubionym meblom. Wymiana gąbki, sprężyn i tkaniny — kompleksowe podejście do każdego projektu.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon-wrap">
+        <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+          <line x1="14" y1="38" x2="38" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="36.5" cy="15.5" rx="5.5" ry="3" transform="rotate(-45 36.5 15.5)" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M14 38 Q8 44 10 44 Q10 46 16 40" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M22 26 Q26 20 28 24 Q30 28 34 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
+        </svg>
+      </div>
+      <div class="service-name">Szycie na zamówienie</div>
+      <p class="service-text">Poduszki, oparcia, pokrowce — precyzyjne szycie na miarę. Każdy szew dopasowany do Twoich wymagań i wybranej tkaniny.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon-wrap">
+        <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+          <rect x="8" y="14" width="36" height="26" rx="4" stroke="currentColor" stroke-width="1.8"/>
+          <line x1="8" y1="22" x2="44" y2="22" stroke="currentColor" stroke-width="1.3" opacity="0.4"/>
+          <line x1="8" y1="30" x2="44" y2="30" stroke="currentColor" stroke-width="1.3" opacity="0.4"/>
+          <line x1="8" y1="38" x2="44" y2="38" stroke="currentColor" stroke-width="1.3" opacity="0.4"/>
+          <line x1="20" y1="14" x2="20" y2="40" stroke="currentColor" stroke-width="1.3" opacity="0.4"/>
+          <line x1="32" y1="14" x2="32" y2="40" stroke="currentColor" stroke-width="1.3" opacity="0.4"/>
+          <rect x="8" y="7" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="32" y="7" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+      </div>
+      <div class="service-name">Dobór tkanin i skór</div>
+      <p class="service-text">Szeroki wybór materiałów — naturalna skóra, ekoskóra, tkaniny meblowe. Doradzimy co najlepiej sprawdzi się w Twoim domu.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon-wrap">
+        <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+          <path d="M34 8 a10 10 0 00-10 12 L8 36 a4 4 0 005.6 5.6 L30 26 a10 10 0 0010-10 a10 10 0 00-2-6 L34 14 l-4 4-4-4 4-4 z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="service-name">Naprawa i wymiana elementów</div>
+      <p class="service-text">Wymiana sprężyn, pianki, stelaży, nóżek. Dajemy meblom drugie życie zamiast wyrzucania — z korzyścią dla portfela i środowiska.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="opinie">
+  <div class="reviews-header">
+    <div>
+      <div class="section-tag">Co mówią klienci</div>
+      <h2 class="section-title">Opinie Google<br>mówią same za siebie</h2>
+    </div>
+    <div class="rating-big">
+      <div class="rating-number">4,8</div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-count">12 opinii · Google Maps</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card featured">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">WSPANIAŁY CZŁOWIEK. Szybki i skuteczny. Kocha swoją pracę. Polecam każdemu. Szybko, dokładnie i dobre ceny. Pozdrawiam serdecznie.</p>
+      <div class="reviewer-name">Agnieszka Michalak</div>
+          </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Sprawna, bardzo dokładna realizacja. Świetne doradztwo — bardzo dobry kontakt, otwartość. Polecam!</p>
+      <div class="reviewer-name">Maciej Osytek</div>
+          </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Szybka piłka. Konkretny człowiek w swoim fachu. Boczek obicia w czasie szybszym niż otwarcie piwa. Polecam — szybkie terminy i dokładność.</p>
+      <div class="reviewer-name">Marcin Śmigaj</div>
+          </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Bardzo szybko i dokładnie przywrócił mój fotel do świetności. Cena atrakcyjna. Polecam!</p>
+      <div class="reviewer-name">Pawloo Gustaf</div>
+          </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Bardzo solidna firma, polecam.</p>
+      <div class="reviewer-name">Sławomira Surdyk</div>
+          </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Sprawnie, szybko i skutecznie.</p>
+      <div class="reviewer-name">Ewa Nowacka</div>
+          </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Solidny tapicer! Polecam w ciemno.</p>
+      <div class="reviewer-name">FELLAS Pikok</div>
+          </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="dlaczego-my">
+  <div class="section-tag">Dlaczego warto</div>
+  <h2 class="section-title">Czym wyróżniamy się<br>na tle konkurencji?</h2>
+  <p class="section-desc">Sumienność, rzetelność i pasja do pracy.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon-wrap">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="2"/>
+          <polyline points="24,12 24,24 32,28" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="why-title">Ekspresowe terminy</div>
+      <p class="why-text">Klienci chwalą wyjątkowo szybką realizację. Nie czekasz tygodniami — działamy sprawnie.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="3.5" fill="currentColor"/>
+          <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="2"/>
+          <circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
+        </svg>
+      </div>
+      <div class="why-title">Precyzja wykonania</div>
+      <p class="why-text">Każdy szczegół ma znaczenie. Dbałość o detal to coś, za co klienci wracają po raz kolejny.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <path d="M8 37 Q8 28 17 28 L22 28 Q22 15 24 15 Q26 15 26 28 L31 28 Q40 28 40 37" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="8" y1="37" x2="40" y2="37" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="why-title">Otwarte doradztwo</div>
+      <p class="why-text">Szczera rozmowa i pomoc w wyborze tkaniny — bezpośrednio z Robertem Cieślakiem.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <rect x="10" y="18" width="28" height="22" rx="4" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 18 V14 a8 8 0 0116 0 V18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="24" cy="28" r="3" stroke="currentColor" stroke-width="2"/>
+          <line x1="24" y1="31" x2="24" y2="34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="why-title">Uczciwe ceny</div>
+      <p class="why-text">Atrakcyjne ceny bez ukrytych kosztów. Wycena przed realizacją — zero niespodzianek.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="kontakt">
+  <div class="section-tag">Kontakt</div>
+  <h2 class="section-title">Zadzwoń lub odwiedź nas</h2>
+  <p class="section-desc">Jesteśmy dostępni — porozmawiamy o Twoim zleceniu i doradzimy najlepsze rozwiązanie.</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-tel-big">
+        <div class="contact-tel-label">Zadzwoń bezpośrednio</div>
+        <a href="tel:618105107" class="contact-tel-number">618 105 107</a>
+        <div class="contact-tel-sub">Cieślak Robert – mistrz tapicerski<br>Odbieramy w godzinach pracy zakładu</div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M14 3 C9 3 5 7 5 12 C5 19 14 25 14 25 C14 25 23 19 23 12 C23 7 19 3 14 3 Z" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="14" cy="12" r="3.5" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </span>
+        <div>
+          <div class="contact-label">Adres</div>
+          <div class="contact-value">Polna 13, 62-030 Luboń</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M25.5 20.1v3.6a2.1 2.1 0 01-2.3 2.1 20.7 20.7 0 01-9-3.2A20.4 20.4 0 017.4 15.8a20.7 20.7 0 01-3.2-9.1A2.1 2.1 0 016.3 4.5h3.6A2.1 2.1 0 0112 6.3c.14 1 .38 2 .73 2.94A2.1 2.1 0 0112.26 11l-1.33 1.33a16.8 16.8 0 006.3 6.3L18.57 17a2.1 2.1 0 012.21-.47c.94.35 1.94.6 2.94.73A2.1 2.1 0 0125.5 20.1z" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </span>
+        <div>
+          <div class="contact-label">Telefon</div>
+          <div class="contact-value"><a href="tel:618105107">618 105 107</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="10" stroke="currentColor" stroke-width="1.8"/>
+            <polyline points="14,8 14,14 18,17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <div class="contact-label">Godziny otwarcia</div>
+          <div class="contact-value">Pon–Pt: 8:00–17:00</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="cta-image-block" style="margin-top: 2rem; border-radius: 8px; overflow: hidden; height: 350px; position: relative;">
+      <div style="position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1581539250439-c96689b516dd?auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center; opacity: 0.9;"></div>
+      <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(61,32,16,0.6), transparent);"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div><div class="footer-logo">Cieślak<span>.</span> Tapicerstwo</div></div>
+  <p>Polna 13, 62-030 Luboń &nbsp;·&nbsp; <a href="tel:618105107" style="color:var(--gold);text-decoration:none;">618 105 107</a></p>
+  <p>© 2025 Zakład Tapicerski Cieślak Robert</p>
+</footer>
+
+</body>
+</html>
